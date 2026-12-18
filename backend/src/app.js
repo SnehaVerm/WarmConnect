@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/authRoutes.js";
 import donationRoutes from "./routes/donationRoutes.js";
+import shelterRoutes from "./routes/shelterRoutes.js";
 
 const app = express();
 
@@ -52,6 +53,8 @@ app.use("/api/auth", authRoutes);
 // Donation routes
 app.use("/api/donations", donationRoutes);
 
+// Shelter routes
+app.use("/api/shelters", shelterRoutes);
+
 export default app;
 
-// "3f629033-f6db-4c35-bc91-35399f73eac8"
