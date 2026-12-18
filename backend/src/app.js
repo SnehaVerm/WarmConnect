@@ -7,6 +7,7 @@ import authRoutes from "./routes/authRoutes.js";
 import donationRoutes from "./routes/donationRoutes.js";
 import shelterRoutes from "./routes/shelterRoutes.js";
 import matchingRoutes from "./routes/matchingRoutes.js";
+import analyticsRoutes from "./routes/analyticsRoutes.js";
 
 const app = express();
 
@@ -64,6 +65,8 @@ app.use("/api/claims", claimRoutes);
 
 import pickupRoutes from "./routes/pickupRoutes.js";
 app.use("/api/pickups", pickupRoutes);
+
+app.use("/api/analytics", analyticsRoutes);
 
 export default app;
 
