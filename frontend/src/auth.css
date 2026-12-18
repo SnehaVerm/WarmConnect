@@ -1,0 +1,211 @@
+body:has(.gate[open]) {
+  overflow: hidden;
+}
+.gate::backdrop {
+  background:
+    linear-gradient(110deg, #02143252, #02143214, #02143244),
+    url("./island.png") center center / cover no-repeat #021431;
+}
+.gate {
+  border: 1px solid #c2ebff80;
+  width: min(460px, 92vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border-radius: 25px;
+  background: linear-gradient(140deg, #132d50dc, #04132add);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 25px 90px #010d26aa,
+    inset 0 1px 6px #cbf0ff30;
+  color: white;
+  color-scheme: dark;
+}
+.gate form {
+  width: 100%;
+  max-height: none;
+  padding: 30px 36px;
+  background: none;
+  color: inherit;
+  overflow: visible;
+  position: relative;
+  border: none;
+  text-align: left;
+}
+.gate .auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+}
+.auth-brand svg {
+  color: #ff9545;
+  width: 27px;
+  height: 27px;
+}
+.gate form button:not(.gate-go) {
+  padding: 0;
+  color: #8ce7ff;
+  background: none;
+  width: auto;
+}
+.gate form .close-gate {
+  position: absolute;
+  right: 24px;
+  top: 28px;
+  color: white !important;
+  border-radius: 50%;
+  width: 32px !important;
+  height: 32px;
+  background: #ffffff14 !important;
+}
+.gate form h2 {
+  font: 750 clamp(25px, 5vw, 33px)/1.1 Arial;
+  letter-spacing: -1.4px;
+  margin: 23px 0 6px;
+}
+.gate form p {
+  color: #cee0f4;
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+.gate form span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #06193482;
+  border: 1px solid #bed7ff69;
+  border-radius: 12px;
+  height: 46px;
+  padding: 0 13px;
+}
+.gate form span svg {
+  width: 18px;
+  flex: none;
+  color: #bedcff;
+}
+.gate form input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  min-width: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  color: white;
+  font: 16px Arial;
+}
+.gate input::placeholder {
+  color: #b1c5dc;
+}
+.gate form label,
+.gate legend {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 7px;
+}
+.gate label span {
+  margin-top: 7px;
+}
+.gate fieldset {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+}
+.gate-roles,
+.gate-pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.gate-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gate-roles label {
+  position: relative;
+  border: 1px solid #a2c9e856;
+  border-radius: 12px;
+  background: #06204382;
+  text-align: center;
+  cursor: pointer;
+  padding: 10px 0;
+  margin: 0 !important;
+  font-size: 13px !important;
+}
+.gate-roles svg {
+  display: block;
+  margin: 0 auto 6px;
+}
+.gate-roles input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  height: 100%;
+  cursor: pointer;
+}
+.gate-roles label:has(:checked) {
+  border-color: #64dcff;
+  background: #1175a46b;
+  color: #99edff;
+}
+.gate form span:focus-within,
+.gate-roles label:has(:focus-visible) {
+  outline: 2px solid #76dcff;
+}
+.gate-go {
+  margin: 22px 0 17px;
+  background: linear-gradient(110deg, #ffa245, #ff7e29);
+  color: #091933;
+}
+.gate footer {
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  color: #d9eaff;
+  align-items: center;
+}
+.gate footer button {
+  font-size: 14px;
+}
+.gate [role="alert"] {
+  color: #ffbba6;
+  margin-top: 10px;
+  font-size: 14px;
+}
+@media (max-width: 490px) {
+  .gate form {
+    padding: 24px 18px;
+  }
+  .gate::backdrop {
+    background-position: 60% center;
+  }
+  .gate form .close-gate {
+    top: 21px;
+    right: 17px;
+  }
+  .gate form p {
+    font-size: 14px;
+  }
+  .gate form span {
+    gap: 6px;
+    padding: 0 9px;
+  }
+  .gate-pair span svg {
+    display: none;
+  }
+  .gate form h2 {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 355px) {
+  .gate-pair {
+    display: block;
+  }
+}

@@ -1,0 +1,469 @@
+.ice {
+  background:
+    radial-gradient(ellipse at 61% 36%, #11396b 0%, transparent 49%),
+    linear-gradient(#02132e, #092552 60%, #061632);
+  color: white;
+  overflow: clip;
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+.ice-wrap {
+  width: min(93%, 1460px);
+  margin: auto;
+}
+.ice-bar,
+.ice-logo,
+.ice-bar nav,
+.start,
+.ice-buttons,
+.eyebrow,
+.ice-stamp,
+.ice-strip > div {
+  display: flex;
+  align-items: center;
+}
+.ice-bar {
+  height: 85px;
+  gap: 25px;
+  position: relative;
+  z-index: 3;
+}
+.ice a {
+  margin: 0;
+  font-weight: 600;
+}
+.ice-logo {
+  gap: 10px;
+  font-size: clamp(21px, 2.1vw, 32px);
+  letter-spacing: -1px;
+}
+.ice-logo svg {
+  filter: drop-shadow(0 4px 12px #f9641666);
+}
+.ice-bar nav {
+  margin: auto;
+  gap: 3vw;
+}
+.ice-bar nav a {
+  padding: 10px 0;
+}
+.ice-bar nav a:hover,
+.ice a:hover:not(.start) {
+  color: #83e6ff;
+}
+.ice-bar nav a:first-child {
+  box-shadow:
+    0 2px #65ecff,
+    0 6px 9px -6px #00ffff;
+}
+.ice .bare,
+.ice .hamb {
+  background: none;
+  color: white;
+  padding: 0;
+  font-size: 16px;
+}
+.ice .hamb {
+  display: none;
+}
+.ice .start {
+  background: white;
+  color: #081934;
+  border-radius: 32px;
+  gap: 10px;
+  padding: 13px 22px;
+}
+.ice-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(510px, 47vw, 740px);
+}
+.ice-scene {
+  position: absolute;
+  right: -6%;
+  width: 78%;
+  top: 49%;
+  transform: translateY(-50%);
+}
+.ice-scene img {
+  display: block;
+  width: 100%;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 16%, #000 96%, transparent),
+    linear-gradient(transparent, #000 12%, #000 89%, transparent);
+  mask-composite: intersect;
+}
+.ice-stamp,
+.ice-strip,
+.ice-list > div {
+  background: linear-gradient(115deg, #a9d4ff2e, #2c517342);
+  border: 1px solid #98daffad;
+  box-shadow:
+    inset 0 2px 8px #a9e0ff45,
+    0 12px 40px #0003;
+  backdrop-filter: blur(18px);
+}
+.ice-stamp {
+  position: absolute;
+  top: 16%;
+  right: 9%;
+  gap: 15px;
+  padding: 13px 19px;
+  border-radius: 17px;
+  font-weight: bold;
+  font-size: clamp(13px, 1.25vw, 19px);
+  background: #112d54bc;
+  animation: rise 6s ease-in-out infinite;
+}
+.ice-stamp svg:first-child {
+  color: #ffab51;
+  width: 34px;
+  height: 34px;
+}
+.ice-stamp svg:last-child {
+  background: #5eebce;
+  color: #043948;
+  padding: 4px;
+  border-radius: 50%;
+}
+@keyframes rise {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.flakes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flakes i {
+  position: absolute;
+  aspect-ratio: 1;
+  background: white;
+  box-shadow: 0 0 6px #d5ffff;
+  border-radius: 50%;
+  animation: snow linear infinite;
+}
+@keyframes snow {
+  0% {
+    top: -2%;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 101%;
+    transform: translateX(33px);
+    opacity: 0;
+  }
+}
+.ice-copy {
+  position: relative;
+  width: 42%;
+  padding: 35px 0 58px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: clamp(11px, 1vw, 15px);
+  font-weight: bold;
+  gap: 13px;
+}
+.eyebrow svg {
+  color: #a4e4ff;
+}
+.ice h1 {
+  font:
+    900 clamp(47px, 5.65vw, 90px)/1.02 Arial,
+    sans-serif;
+  letter-spacing: -0.058em;
+  margin: 26px 0 21px;
+}
+.ice h1 span {
+  background: linear-gradient(#fff 4%, #70ebff 52%, #00bbfc 94%);
+  color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 12px #19caf631);
+}
+.ice p {
+  color: #c6d7ef;
+  font-size: clamp(17px, 1.6vw, 24px);
+  line-height: 1.43;
+}
+.ice-copy p {
+  width: 86%;
+  max-width: 465px;
+}
+.ice-buttons {
+  gap: 16px;
+  margin-top: 31px;
+}
+.ice-buttons button {
+  padding: 16px 29px;
+  font-size: clamp(16px, 1.3vw, 20px);
+  color: white;
+  background: linear-gradient(130deg, #ff8016, #f45106);
+  box-shadow: 0 6px 30px #ff720320;
+}
+.ice-buttons button + button {
+  background: #08204699;
+  border: 1.5px solid white;
+  box-shadow: none;
+}
+.ice button,
+.ice .start,
+.ice-list > div {
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+.ice button:hover,
+.ice .start:hover,
+.ice-list > div:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+.ice-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: 28px;
+  padding: 26px 0;
+}
+.ice-strip > div {
+  justify-content: center;
+  gap: 1.5vw;
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+.ice-strip > div + div {
+  border-left: 1px solid #aed3ff5c;
+}
+.ice-strip b {
+  display: block;
+  font-size: clamp(32px, 3vw, 50px);
+  letter-spacing: -0.04em;
+}
+.ice-strip svg,
+.ice-list > div > svg {
+  width: clamp(38px, 4vw, 64px);
+  height: auto;
+  color: #ffab61;
+  filter: drop-shadow(0 5px 3px #0005);
+}
+.ice-strip > div:nth-child(2) svg {
+  color: #66beff;
+}
+.ice-strip > div:nth-child(3) svg {
+  color: #44ebf2;
+}
+.ice-strip > div:last-child svg,
+.ice-list > div > svg {
+  color: #75edca;
+}
+.ice-demo {
+  text-align: center;
+  font-size: 13px;
+  color: #b4c8e5;
+  padding: 15px;
+}
+.ice #how,
+.ice #about {
+  padding: 70px 0;
+  text-align: center;
+}
+.ice h2 {
+  font: 700 40px Arial;
+  letter-spacing: -1.6px;
+}
+.ice-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.ice-list > div {
+  padding: 30px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ice-list p {
+  font-size: 17px;
+  margin: 0 0 24px;
+}
+.ice-list h3 {
+  margin-top: 20px;
+}
+.ice-list button {
+  margin-top: auto;
+}
+.ice #about p {
+  max-width: 740px;
+  margin: 22px auto 40px;
+}
+.ice ~ .veil {
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+.ice ~ .veil form {
+  border-radius: 25px;
+}
+@media (max-width: 1000px) {
+  .ice-bar {
+    gap: 16px;
+  }
+  .ice-bar nav {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .ice-copy {
+    width: 43%;
+  }
+  .ice-buttons button {
+    padding: 13px 17px;
+  }
+  .ice-buttons {
+    gap: 10px;
+  }
+  .ice-stamp {
+    right: 8%;
+    top: 10%;
+  }
+}
+@media (max-width: 850px) {
+  .ice-bar nav,
+  .ice .start {
+    display: none;
+  }
+  .ice .hamb {
+    display: flex;
+  }
+  .ice-bar nav.shown {
+    display: flex;
+    position: absolute;
+    right: 0;
+    top: 98%;
+    background: #0c2346;
+    padding: 22px;
+    border-radius: 15px;
+    flex-direction: column;
+  }
+  .ice-logo {
+    margin-right: auto !important;
+  }
+  .ice-logo svg {
+    width: 30px;
+  }
+  .ice-bar {
+    height: 65px;
+  }
+  .ice-stage {
+    flex-direction: column;
+  }
+  .ice-copy {
+    order: -1;
+    width: 100%;
+    text-align: center;
+    padding: 38px 0 0;
+  }
+  .eyebrow,
+  .ice-buttons {
+    justify-content: center;
+  }
+  .ice h1 {
+    font-size: clamp(46px, 11vw, 69px);
+    margin: 18px 0;
+  }
+  .ice-copy p {
+    margin: auto;
+    width: 94%;
+    font-size: 17px;
+  }
+  .ice-buttons {
+    margin-top: 22px;
+  }
+  .ice-scene {
+    position: relative;
+    transform: none;
+    width: 114%;
+    top: auto;
+    right: auto;
+    margin-top: 10px;
+    max-width: 700px;
+  }
+  .ice-stamp {
+    font-size: 12px;
+    gap: 7px;
+    border-radius: 13px;
+    padding: 8px 11px;
+  }
+  .ice-stamp svg:first-child {
+    width: 22px;
+    height: 22px;
+  }
+  .ice-strip {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 21px;
+    border-radius: 19px;
+    padding: 18px 0;
+  }
+  .ice-strip > div {
+    justify-content: flex-start;
+    padding-left: 4vw;
+    gap: 9px;
+    font-size: 12px;
+  }
+  .ice-strip > div:nth-child(3) {
+    border: 0;
+  }
+  .ice-strip svg {
+    width: 29px;
+  }
+  .ice-strip b {
+    font-size: 26px;
+  }
+  .ice-list {
+    grid-template-columns: 1fr;
+  }
+  .ice #how,
+  .ice #about {
+    padding: 40px 0;
+  }
+  .ice h2 {
+    font-size: 31px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ice * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .flakes {
+    display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ice-scene {
+    perspective: 1200px;
+  }
+  .ice-scene img,
+  .ice-stamp {
+    pointer-events: none;
+    transition: transform 0.62s cubic-bezier(0.18, 0.78, 0.2, 1);
+  }
+  .ice-scene:hover img {
+    transform: translate3d(var(--dx, 0), var(--dy, 0), 16px)
+      rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition-duration: 0.23s;
+  }
+  .ice-stamp {
+    animation: none;
+    transform: translate3d(
+      calc(var(--dx, 0px) * 1.6),
+      calc(var(--dy, 0px) * 1.6),
+      30px
+    );
+  }
+}
