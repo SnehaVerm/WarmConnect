@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/authRoutes.js";
+import donationRoutes from "./routes/donationRoutes.js";
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(cookieParser());
 
+
 // Home route
 app.get("/", (req, res) => {
     res.json({
@@ -45,4 +47,11 @@ app.get("/api/health", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 
+
+
+// Donation routes
+app.use("/api/donations", donationRoutes);
+
 export default app;
+
+// "3f629033-f6db-4c35-bc91-35399f73eac8"
