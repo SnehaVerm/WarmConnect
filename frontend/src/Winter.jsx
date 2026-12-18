@@ -1,26 +1,21 @@
+import ImpactStrip from "./ImpactStrip";
 import { useState } from "react";
 import {
   Snowflake,
   ArrowUpRight,
   Package,
   Truck,
-  Layers,
-  BadgeCheck,
   Check,
   Menu,
   X,
   House,
   ArrowRight,
+  ArrowUp,
 } from "lucide-react";
 import island from "./island.png";
 import "./island.css";
+import "./footer.css";
 
-const metrics = [
-  [Package, 15, "Items offered"],
-  [Truck, 12, "Items delivered"],
-  [Layers, 3, "Items available"],
-  [BadgeCheck, 1, "Request fulfilled"],
-];
 const tasks = [
   [
     "donor",
@@ -164,22 +159,7 @@ export default function Winter({ login, join }) {
             </div>
           </div>
         </section>
-        <section
-          id="impact"
-          aria-label="Example community impact"
-          className="ice-strip"
-        >
-          {metrics.map(([Icon, n, label]) => (
-            <div key={label}>
-              <Icon />
-              <span>
-                <b>{n}</b>
-                {label}
-              </span>
-            </div>
-          ))}
-        </section>
-        <div className="ice-demo">Demo data · Prayagraj</div>
+        <ImpactStrip />
         <section id="how">
           <h2>How it works</h2>
           <div className="ice-list">
@@ -203,9 +183,57 @@ export default function Winter({ login, join }) {
             pickup. Shelters confirm receipt before a delivery counts toward
             community impact.
           </p>
-          <a href="#home">Back to top ↑</a>
         </section>
       </div>
+      <footer className="wc-foot">
+        <div className="ice-wrap">
+          <div className="wc-grid">
+            <div>
+              <a href="#home" className="ice-logo">
+                <svg viewBox="0 0 48 40" width="43" aria-hidden="true">
+                  <path
+                    fill="#ff761e"
+                    d="M1 10 11 1 24 8 37 1 47 10 45 20 24 39 3 20Z"
+                  />
+                  <path fill="#ffbb5f" d="M1 10 11 1 19 14ZM24 8 37 1 29 14Z" />
+                  <path
+                    fill="#f34e0a"
+                    d="M3 20 19 14 24 39ZM29 14 47 10 24 39Z"
+                  />
+                  <path fill="#ff9433" d="M19 14 24 8 29 14 24 39Z" />
+                </svg>
+                WarmConnect
+              </a>
+
+              <p>
+                Help a local shelter get the blankets and winter clothing it
+                needs.
+              </p>
+            </div>
+            <nav aria-label="Explore WarmConnect">
+              <b>Explore</b>
+              <a href="#how">How it works</a>
+              <a href="#impact">Community impact</a>
+              <a href="#about">About us</a>
+            </nav>
+            <nav aria-label="Get involved">
+              <b>Get involved</b>
+              <button onClick={() => join("donor")}>Donate items</button>
+              <button onClick={() => join("volunteer")}>Volunteer</button>
+              <button onClick={() => join("shelter")}>
+                Register a shelter
+              </button>
+            </nav>
+            <i className="object item3" aria-hidden="true" />
+          </div>
+          <div className="wc-base">
+            <span>© {new Date().getFullYear()} WarmConnect</span>
+            <a href="#home">
+              Back to top <ArrowUp size={17} />
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

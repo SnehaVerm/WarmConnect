@@ -1,7 +1,11 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Camera, X } from "lucide-react";
 
+const endpoint = "http://localhost:5001/api/profile/photo";
 export default function Profile({ user }) {
+  return <AccountPhoto key={user.userId} user={user} />;
+}
+function AccountPhoto({ user }) {
   const key = "warmconnect.photo." + user.userId;
   const [image, setImage] = useState(() => {
     try {
@@ -10,6 +14,30 @@ export default function Profile({ user }) {
       return "";
     }
   });
+  const [sync, setSync] = useState("loading");
+  useEffect(() => {
+    const ctrl = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch(endpoint, {
+          credentials: "include",
+          cache: "no-store",
+          signal: ctrl.signal,
+        });
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        if (data.userId !== user.userId || typeof data.exists !== "boolean")
+          throw Error();
+        if (ctrl.signal.aborted) return;
+        if (data.exists) setImage(data.photo);
+        setSync(data.exists ? "saved" : "new");
+      } catch {
+        if (!ctrl.signal.aborted) setSync("failed");
+      }
+    }
+    load();
+    return () => ctrl.abort();
+  }, [user.userId]);
   const [draft, setDraft] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -67,21 +95,44 @@ export default function Profile({ user }) {
       setBusy(false);
     }
   }
-  function save() {
+  async function save() {
+    setBusy(true);
+    setError("");
     try {
-      if (!user.userId) throw Error();
-      if (draft) localStorage.setItem(key, draft);
-      else localStorage.removeItem(key);
+      const body = draft
+        ? await (await fetch(draft)).blob()
+        : JSON.stringify({ remove: true });
+      const response = await fetch(endpoint, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": draft ? "image/jpeg" : "application/json",
+          "X-Photo-Owner": user.userId,
+        },
+        body,
+      });
+      if (!response.ok || !(await response.json()).success) throw Error();
+      setSync("saved");
       setImage(draft);
-      modal.current.close();
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        /* Database is authoritative. */
+      }
+      modal.current?.close();
     } catch {
-      setError("Could not save. Check browser storage and sign in again.");
+      setError(
+        "Could not save. Check your login and local server, then retry.",
+      );
+    } finally {
+      setBusy(false);
     }
   }
   return (
     <>
       <button
         className="profile-button"
+        disabled={sync === "loading"}
         aria-label="Edit profile photo"
         onClick={() => {
           setDraft(image);
@@ -118,7 +169,11 @@ export default function Profile({ user }) {
         <p>
           JPG, PNG or WebP · up to 5 MB
           <br />
-          Saved only in this browser for your account.
+          {sync === "failed"
+            ? "Could not load account photo. Check the server and reload."
+            : sync === "new" && image
+              ? "Browser photo only. Save changes to add it to your account."
+              : "Changes are saved to your account on this local server."}
         </p>
         <input
           hidden
@@ -143,7 +198,11 @@ export default function Profile({ user }) {
             Remove photo
           </button>
         )}
-        <button className="save-photo" onClick={save} disabled={busy}>
+        <button
+          className="save-photo"
+          onClick={save}
+          disabled={busy || sync === "failed"}
+        >
           Save changes
         </button>
       </dialog>

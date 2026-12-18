@@ -66,6 +66,12 @@ app.use("/api/claims", claimRoutes);
 import pickupRoutes from "./routes/pickupRoutes.js";
 app.use("/api/pickups", pickupRoutes);
 
+import photoRoutes from "./routes/photoRoutes.js";
+app.use("/api/profile/photo", photoRoutes);
+import notificationRoutes from "./routes/notificationRoutes.js";
+app.use("/api/notifications", notificationRoutes);
+import publicImpact from "./routes/publicImpact.js";
+app.use("/api/public/impact", publicImpact);
 app.use("/api/analytics", analyticsRoutes);
 
 export default app;

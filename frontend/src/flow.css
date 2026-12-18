@@ -1,0 +1,56 @@
+.ice .ice-strip {
+  background: linear-gradient(120deg, #0c324fdf, #061c38dc);
+  padding-block: 12px;
+}
+.ice .ice-strip > div {
+  gap: 0;
+  isolation: auto;
+}
+.ice .ice-strip .object {
+  width: clamp(72px, 9vw, 154px);
+  margin-right: 0.5vw;
+}
+@media (max-width: 780px) {
+  .ice .ice-strip > div {
+    padding-left: 1vw;
+  }
+  .ice .ice-strip .object {
+    width: 16vw;
+  }
+}
+.wcExit {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #051d36d9;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: white;
+  font: 600 18px Arial;
+  backdrop-filter: blur(6px);
+}
+.wcExit .object {
+  width: 120px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ice .ice-strip > div:hover .object {
+    transform: translateY(-5px) scale(1.08);
+  }
+  .wcExit,
+  .ice#home {
+    animation: wcReveal 0.28s ease-out both;
+  }
+  @keyframes wcReveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+body:has(.wcExit),
+body:has(.ice#home) {
+  background: #071e39;
+}

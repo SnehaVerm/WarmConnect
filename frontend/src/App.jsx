@@ -1,5 +1,6 @@
+import "./flow.css";
 import AuthDialog from "./AuthDialog";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Dashboard from "./Dashboard";
 import { X } from "lucide-react";
 import Winter from "./Winter";
@@ -18,6 +19,7 @@ const categories = [
 async function api(path, body, key) {
   const res = await fetch("http://localhost:5001/api/" + path, {
     credentials: "include",
+    ...(path === "auth/logout" ? { signal: AbortSignal.timeout(10000) } : {}),
     ...(body
       ? {
           method: "POST",
@@ -66,6 +68,18 @@ export default function App() {
     [info, setInfo] = useState(null),
     [msg, setMsg] = useState(""),
     [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  useLayoutEffect(() => {
+    if (user) {
+      if (window.location.hash)
+        history.replaceState(
+          history.state,
+          "",
+          location.pathname + location.search,
+        );
+      window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+    }
+  }, [user]);
   const keys = useRef(new Map()),
     seq = useRef(0);
   const donor = user?.role === "donor";
@@ -200,7 +214,29 @@ export default function App() {
           }
           logout={() =>
             run(async () => {
-              await api("auth/logout", {});
+              setLeaving(true);
+              try {
+                const [result] = await Promise.all([
+                  api("auth/logout", {}).catch((e) => {
+                    if (e.status !== 401) throw e;
+                    return { success: true };
+                  }),
+                  new Promise((resolve) =>
+                    setTimeout(
+                      resolve,
+                      window.matchMedia("(prefers-reduced-motion: reduce)")
+                        .matches
+                        ? 0
+                        : 300,
+                    ),
+                  ),
+                ]);
+                if (result.success === false)
+                  throw Error("Sign out failed. Please retry.");
+              } finally {
+                setLeaving(false);
+              }
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
               seq.current++;
               keys.current.clear();
               setInfo(null);
@@ -209,6 +245,12 @@ export default function App() {
             })
           }
         />
+      )}
+      {leaving && (
+        <div role="status" className="wcExit">
+          <i className="object item2" aria-hidden="true" />
+          Signing out…
+        </div>
       )}
       {auth && (
         <AuthDialog

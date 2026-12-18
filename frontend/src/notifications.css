@@ -1,0 +1,104 @@
+.wcBell {
+  position: relative;
+}
+.wcBell sup {
+  position: absolute;
+  right: -6px;
+  top: -7px;
+  background: #c43530;
+  border-radius: 20px;
+  padding: 3px 6px;
+  font: bold 12px Arial;
+  color: white;
+}
+.desk dialog.wcInbox {
+  width: min(470px, 94vw);
+  margin: auto;
+  max-height: 90dvh;
+  border-radius: 22px;
+  padding: 18px;
+  color: #effaff;
+  background: linear-gradient(145deg, #103b58, #041932 66%);
+  border: 1px solid #58bcd8;
+  box-shadow: 0 24px 70px #00112299;
+  overflow: auto;
+  text-align: left;
+}
+.wcInbox::backdrop {
+  background: #001328aa;
+  backdrop-filter: blur(5px);
+}
+.wcInbox header,
+.wcInbox section,
+.wcInbox article > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.desk .top .wcInbox span {
+  display: inline;
+  margin: 0;
+  color: #bddef4;
+  font-size: 12px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.wcInbox h2 {
+  font: 700 23px Arial;
+  margin: 0;
+}
+.desk .top .wcInbox button {
+  padding: 8px;
+  font-size: 12px;
+  gap: 4px;
+  color: #adf5ff;
+}
+.desk .top .wcInbox button:disabled {
+  opacity: 0.55;
+}
+.wcInbox article {
+  margin: 12px 0;
+  max-height: 49dvh;
+  overflow: auto;
+}
+.wcInbox section {
+  margin-top: 14px;
+}
+.wcInbox article > div {
+  padding: 13px 9px;
+  border-bottom: 1px solid #85ccff30;
+}
+.wcInbox article > div[data-new="true"] {
+  background: #0d496680;
+  border-left: 3px solid #4feaf5;
+}
+.wcInbox article > div > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.wcInbox article svg {
+  color: #66e5e9;
+}
+.desk .top .wcInbox b {
+  font-size: 14px;
+  text-transform: none;
+}
+.wcInbox p {
+  font: 14px/1.4 Arial;
+  margin: 4px 0;
+  color: #c9e4f7;
+}
+.wcInbox time {
+  color: #9cc6df;
+  font: 12px Arial;
+}
+.desk .top .wcInbox > button {
+  width: 100%;
+  color: #132134;
+  background: #ff9738;
+  font-weight: 700;
+  padding: 12px;
+}

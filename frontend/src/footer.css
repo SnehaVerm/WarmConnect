@@ -1,0 +1,121 @@
+.ice #about p {
+  margin-bottom: 0;
+}
+.ice .wc-foot {
+  background:
+    radial-gradient(ellipse at 85% 48%, #10456577, transparent 45%),
+    linear-gradient(120deg, #092746, #031126);
+  border-top: 1px solid #53d9ff66;
+  color: #c3d8eb;
+}
+.wc-foot .wc-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  align-items: start;
+  gap: 3vw;
+  padding: 42px 0 30px;
+}
+.wc-foot .ice-logo {
+  color: white;
+  font-size: 25px;
+  width: fit-content;
+}
+.wc-foot p {
+  font: 15px/1.65 Arial;
+  margin: 16px 0 0;
+  color: #b8d3ea;
+  max-width: 290px;
+}
+.wc-foot nav {
+  display: grid;
+  justify-items: start;
+}
+.wc-foot nav b {
+  font: bold 13px Arial;
+  text-transform: uppercase;
+  letter-spacing: 1.7px;
+  color: #71e5ff;
+  margin: 6px 0 12px;
+}
+.ice .wc-foot nav a,
+.ice .wc-foot button {
+  font: 15px/1.4 Arial;
+  color: #e5f3ff;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 8px 0;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0;
+}
+.ice .wc-foot nav a:hover,
+.ice .wc-foot button:hover {
+  color: #ffad66;
+  transform: none;
+}
+.wc-foot .object {
+  width: min(100%, 210px);
+  justify-self: center;
+  align-self: center;
+  pointer-events: none;
+}
+.wc-base {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #7cbfea40;
+  padding: 18px 0 24px;
+  font-size: 14px;
+}
+.ice .wc-base a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  padding: 8px 0;
+}
+.wc-base svg {
+  color: #ff9c47;
+}
+@media (max-width: 820px) {
+  .wc-foot .wc-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 28px 0 20px;
+    gap: 22px 14px;
+  }
+  .wc-foot .object {
+    grid-area: 1/2;
+    width: min(100%, 150px);
+    justify-self: end;
+  }
+  .wc-foot .ice-logo {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .wc-foot .ice-logo svg {
+    width: 30px;
+  }
+  .wc-foot p {
+    font-size: 14px;
+  }
+  .wc-base {
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .wc-foot .wc-grid > div {
+    grid-column: 1/-1;
+    grid-row: 1;
+    padding-right: 31%;
+  }
+  .wc-foot .object {
+    width: 61%;
+  }
+  .ice .wc-foot nav a,
+  .ice .wc-foot button {
+    padding: 11px 0;
+    font-size: 14px;
+  }
+}

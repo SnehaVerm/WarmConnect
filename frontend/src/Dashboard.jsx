@@ -1,3 +1,4 @@
+import Notifications from "./Notifications";
 import Profile from "./Profile";
 import village from "./village.png";
 import { useState } from "react";
@@ -9,7 +10,6 @@ import {
   RefreshCw,
   HeartHandshake,
   LogOut,
-  Bell,
   MapPin,
   ArrowRight,
   Snowflake,
@@ -202,7 +202,7 @@ export default function Dashboard({
   const [tab, set] = useState("Overview");
   const v = user.role === "volunteer",
     s = user.role === "shelter";
-  const [notify, toggle] = useState(false);
+
   const work = v ? "Matches" : s ? "My requests" : "My donations";
   const nav = [
     ["Overview", LayoutDashboard],
@@ -266,23 +266,16 @@ export default function Dashboard({
             <RefreshCw size={16} />
             Refresh
           </button>
-          <button
-            aria-expanded={notify}
-            aria-label="Activity"
-            onClick={() => toggle(!notify)}
-          >
-            <Bell size={18} />
-          </button>
+          <Notifications
+            key={user.userId}
+            user={user}
+            info={info}
+            go={() => {
+              refresh();
+              jump(v || s ? "My pickups" : work);
+            }}
+          />
         </div>
-        {notify && info && (
-          <div className="activity" role="status">
-            {v
-              ? info.rows.length + " recommended matches"
-              : info.rows.length + " entries"}{" "}
-            · {active} active pickups · {info.impact.requests.criticalOpen ?? 0}{" "}
-            open critical requests
-          </div>
-        )}
         {notice}
         {home && (
           <div
