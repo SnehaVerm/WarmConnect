@@ -11,7 +11,7 @@ const tables = [
     { name: "Donations", key: "donationId" },
     { name: "ShelterRequests", key: "requestId" },
     { name: "Pickups", key: "pickupId" },
-    { name: "Claims", key: "donationId" }
+    { name: "ClaimsV2", key: "claimId" }
 ];
 
 const createTables = async () => {

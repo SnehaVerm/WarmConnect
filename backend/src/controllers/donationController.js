@@ -179,12 +179,12 @@ export const createDonation = async (req, res) => {
 export const getAllDonations = async (req, res) => {
     try {
         const donations = await scanDonations({
-            FilterExpression: "#status = :status",
+            FilterExpression: "#status = :status OR #status = :partial",
             ExpressionAttributeNames: {
                 "#status": "status"
             },
             ExpressionAttributeValues: {
-                ":status": "Available"
+                ":status": "Available", ":partial": "Partially Allocated"
             }
         });
 
@@ -255,7 +255,7 @@ export const getDonationById = async (req, res) => {
         const isOwner =
             donation.donorId === req.user.userId;
 
-        if (!isOwner && donation.status !== "Available") {
+        if (!isOwner && !["Available", "Partially Allocated"].includes(donation.status)) {
             return res.status(403).json({
                 success: false,
                 message: "Access denied"

@@ -59,5 +59,11 @@ app.use("/api/shelters", shelterRoutes);
 
 app.use("/api/matches", matchingRoutes);
 
+import claimRoutes from "./routes/claimRoutes.js";
+app.use("/api/claims", claimRoutes);
+
+import pickupRoutes from "./routes/pickupRoutes.js";
+app.use("/api/pickups", pickupRoutes);
+
 export default app;
 
