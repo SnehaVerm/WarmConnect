@@ -12,7 +12,7 @@ import {
   ArrowRight,
   ArrowUp,
 } from "lucide-react";
-import island from "./island.png";
+import island from "./island.webp";
 import "./island.css";
 import "./footer.css";
 
@@ -153,9 +153,9 @@ export default function Winter({ login, join }) {
             </p>
             <div className="ice-buttons">
               <button onClick={() => join("donor")}>
-                Donate now <ArrowUpRight />
+                Donate Supplies <ArrowUpRight />
               </button>
-              <button onClick={() => join("volunteer")}>Volunteer</button>
+              <button onClick={() => join("shelter")}>Request Supplies</button>
             </div>
           </div>
         </section>

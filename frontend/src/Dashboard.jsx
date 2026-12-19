@@ -1,6 +1,6 @@
 import Notifications from "./Notifications";
 import Profile from "./Profile";
-import village from "./village.png";
+import village from "./village.webp";
 import { useState } from "react";
 import {
   LayoutDashboard,

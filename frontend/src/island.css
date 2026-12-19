@@ -467,3 +467,29 @@
     );
   }
 }
+
+/* WarmConnect snowy polish */
+.ice .ice-buttons {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ice .ice-buttons button {
+  background: linear-gradient(120deg, #ffbd52, #ff912d);
+  color: #201508;
+  font-size: clamp(15px, 1.15vw, 18px);
+  padding: 15px clamp(14px, 1.6vw, 26px);
+  gap: 7px;
+  white-space: nowrap;
+}
+.ice .ice-buttons button + button {
+  background: #082344;
+  color: #ffca75;
+  border: 1.5px solid #ffb449;
+}
+.ice .ice-buttons button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+@media (max-width: 390px) {
+  .ice .ice-buttons button { width: min(100%, 265px); }
+}

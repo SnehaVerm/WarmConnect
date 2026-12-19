@@ -111,7 +111,7 @@
   border-radius: 24px;
   background:
     linear-gradient(90deg, #071a37 29%, #061932d1 44%, transparent 73%),
-    url("./island.png") right 48% / 65% auto no-repeat,
+    url("./island.webp") right 48% / 65% auto no-repeat,
     #042146;
   color: white;
 }
@@ -444,7 +444,7 @@
     background:
       linear-gradient(#071a37 18%, transparent 80%),
       linear-gradient(90deg, #071a37 3%, transparent 87%),
-      url("./island.png") right bottom / 90% auto no-repeat,
+      url("./island.webp") right bottom / 90% auto no-repeat,
       #071a37;
   }
   .desk .welcome p {
@@ -506,7 +506,7 @@
 }
 .desk aside nav:after,
 .object {
-  background: url("./objects.png") no-repeat 0 0/300% 200%;
+  background: url("./objects.webp") no-repeat 0 0/300% 200%;
   display: block;
   aspect-ratio: 1;
   mask-image: radial-gradient(
@@ -964,4 +964,21 @@
   .desk aside > button:last-child svg {
     display: none;
   }
+}
+
+/* WarmConnect snowy polish */
+.desk .dc.runs .empty,
+.desk .dc.runs .pickup-entry p,
+.desk .dc.runs .progress li,
+.desk .dc .stock .legend,
+.desk .dc .stock .ring > div,
+.desk .dc select[aria-label="Pickup history"],
+.desk .dc select[aria-label="Inventory category"] {
+  color: #f2f8ff;
+  font-weight: 500;
+}
+.desk .dc.runs .progress li.done,
+.desk .dc .stock .legend b {
+  color: #fff;
+  font-weight: 700;
 }

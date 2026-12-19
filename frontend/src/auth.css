@@ -4,7 +4,7 @@ body:has(.gate[open]) {
 .gate::backdrop {
   background:
     linear-gradient(110deg, #02143252, #02143214, #02143244),
-    url("./island.png") center center / cover no-repeat #021431;
+    url("./island.webp") center center / cover no-repeat #021431;
 }
 .gate {
   border: 1px solid #c2ebff80;
