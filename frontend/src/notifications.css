@@ -102,3 +102,120 @@
   font-weight: 700;
   padding: 12px;
 }
+/* Notification list contrast fix */
+
+.desk .wcInbox article {
+  background: #071a30;
+  color: #ffffff;
+  border: 1px solid #27415c;
+  border-radius: 14px;
+  padding: 6px 14px;
+  scrollbar-color: #365775 #071a30;
+}
+
+.desk .wcInbox article > div {
+  position: relative;
+  background: #071a30;
+  padding: 16px 8px;
+  border-bottom: 1px solid #263e57;
+  border-left: none;
+}
+
+.desk .wcInbox article > div:last-child {
+  border-bottom: none;
+}
+
+/* Unread notification */
+
+.desk .wcInbox article > div[data-new="true"] {
+  background: #071a30;
+  border-left: none;
+}
+
+.desk .wcInbox article > div[data-new="true"]::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px #2dd4bf90;
+}
+
+/* Notification title */
+
+.desk .wcInbox article b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Notification description */
+
+.desk .wcInbox article p {
+  color: #dbe7f5;
+  font-size: 14px;
+}
+
+/* Date and time */
+
+.desk .wcInbox article time {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+/* Notification icons */
+
+.desk .wcInbox article svg {
+  color: #5eead4;
+  flex-shrink: 0;
+}
+/* Compact notification header */
+
+.desk .top .wcInbox header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.desk .top .wcInbox header h2 {
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  text-align: left;
+  color: #ffffff;
+  margin: 0;
+}
+
+.desk .top .wcInbox header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.desk .top .wcInbox section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 12px;
+  padding: 0;
+}
+
+.desk .top .wcInbox section span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #cbd5e1;
+  margin: 0;
+}

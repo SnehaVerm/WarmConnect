@@ -94,7 +94,7 @@ export default function Notifications({ user, info, go }) {
           </button>
         </header>
         <section>
-          <span>{unread.length} unread · Latest 50</span>
+          <span>{unread.length} unread</span>
           <button
             disabled={saving || !unread.length}
             onClick={() => mark(unread)}
